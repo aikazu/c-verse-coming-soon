@@ -12,7 +12,7 @@ Indonesian cosplayer creators and illustrators considering a C.Card collaboratio
 
 ## Product Purpose
 
-This join surface explains the C.Card collaboration for creators and illustrators and helps each visitor choose the appropriate path. It gives them the process, examples, role responsibilities, schedule, rights, and next action. Success is a desirable, understandable collaboration proposal that leads to an informed reply to the C.Verse team.
+Join is an open invitation that anyone can forward. First-time visitors learn what C.Verse makes, why it exists, and how to contact the team. Each role path explains the work, the promotion opportunities and what participants can learn from sales. Success is a creator or illustrator contacting the team with a release idea.
 
 ## Positioning
 

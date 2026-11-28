@@ -200,6 +200,7 @@ function setupCalc(root, render) {
   const ranges = [...root.querySelectorAll('input[type="range"]')];
   const presets = [...root.querySelectorAll('[data-price]')];
   const collab = root.querySelector('[data-collab]');
+  const soloNote = root.querySelector('[data-out="note"]').textContent.trim();
   const update = () => {
     ranges.forEach(syncRange);
     const fixedPrice = root.dataset.calc === 'primary' || root.dataset.calc === 'artist-primary';
@@ -209,7 +210,7 @@ function setupCalc(root, render) {
     root.querySelectorAll('[data-collab-only]').forEach((el) => {
       el.hidden = !isCollab;
     });
-    render.call(root, { price, count: Number(ranges[fixedPrice ? 0 : 1]?.value ?? 1), collab: isCollab, ranges });
+    render.call(root, { price, count: Number(ranges[fixedPrice ? 0 : 1]?.value ?? 1), collab: isCollab, ranges, soloNote });
   };
   ranges.forEach((r) => r.addEventListener('input', update));
   collab?.addEventListener('change', update);
@@ -222,7 +223,7 @@ function setupCalc(root, render) {
   update();
 }
 
-setupCalc(document.querySelector('[data-calc="seed"]'), function ({ price, collab, ranges }) {
+setupCalc(document.querySelector('[data-calc="seed"]'), function ({ price, collab, ranges, soloNote }) {
   const fee = seedFee(price, collab);
   write(this, 'price', `${num(price)} C.Coin`);
   write(this, 'fee', `${num(fee)} C.Coin`);
@@ -233,11 +234,11 @@ setupCalc(document.querySelector('[data-calc="seed"]'), function ({ price, colla
   write(this, 'net', gems(price - fee));
   write(this, 'note', collab
     ? 'Fee dibagi 7,5% untuk C.Verse dan 7,5% untuk ilustrator, masing-masing dibulatkan ke atas. Harga di sini contoh. Sebelum diserahkan ke pembeli, kartu dikirim ke Vault C.Verse untuk verifikasi chip dan kondisi.'
-    : 'Fee dibulatkan ke atas ke C.Coin utuh. Harga di sini contoh. Sebelum diserahkan ke pembeli, kartu dikirim ke Vault C.Verse untuk verifikasi chip dan kondisi.');
+    : soloNote);
   ranges[0].setAttribute('aria-valuetext', `${price} C.Coin`);
 });
 
-setupCalc(document.querySelector('[data-calc="primary"]'), function ({ price, count, collab, ranges }) {
+setupCalc(document.querySelector('[data-calc="primary"]'), function ({ price, count, collab, ranges, soloNote }) {
   const share = primaryShare(price, collab);
   document.querySelector('[data-creator-primary-rate]').textContent = collab ? '15' : '30';
   write(this, 'count', `${num(count)} kartu`);
@@ -246,12 +247,12 @@ setupCalc(document.querySelector('[data-calc="primary"]'), function ({ price, co
   write(this, 'total-label', `Total untuk ${num(count)} kartu`);
   write(this, 'total', gems(share * count));
   write(this, 'note', collab
-    ? '30% dibagi 15% untuk Anda dan 15% untuk ilustrator. Dibulatkan ke atas ke C.Gems utuh, sebelum biaya pencairan dan pajak. Jumlah kartu di sini contoh; contoh harga rilis adalah 30 C.Coin per kartu.'
-    : 'Dibulatkan ke atas ke C.Gems utuh, sebelum biaya pencairan dan pajak. Jumlah kartu di sini contoh; contoh harga rilis adalah 30 C.Coin per kartu.');
+    ? 'Anda dan ilustrator masing-masing mendapat 15% dari harga jual. Bagian tiap orang dibulatkan ke atas ke C.Gems utuh untuk setiap kartu yang terjual.'
+    : soloNote);
   ranges[0].setAttribute('aria-valuetext', `${count} kartu`);
 });
 
-setupCalc(document.querySelector('[data-calc="royalty"]'), function ({ price, count, collab, ranges }) {
+setupCalc(document.querySelector('[data-calc="royalty"]'), function ({ price, count, collab, ranges, soloNote }) {
   const share = royalty(price, collab);
   document.querySelector('[data-creator-royalty-rate]').textContent = collab ? '5' : '7,5';
   write(this, 'price', coins(price));
@@ -261,13 +262,13 @@ setupCalc(document.querySelector('[data-calc="royalty"]'), function ({ price, co
   write(this, 'total-label', `Total dari ${num(count)} penjualan`);
   write(this, 'total', gems(share * count));
   write(this, 'note', collab
-    ? 'Rilis bersama ilustrator: 5% untuk Anda dan 5% untuk ilustrator. Dibulatkan ke atas ke C.Gems utuh, sebelum biaya transfer pencairan dan pajak. Harga dan jumlah penjualan di sini contoh.'
-    : 'Dibulatkan ke atas ke C.Gems utuh, sebelum biaya transfer pencairan dan pajak. Seed C.Card tidak memakai royalti ini; pemilik menerima sisa setelah fee 15%, sekitar 85%.');
+    ? 'Setiap kali C.Card ini terjual kembali di C.Verse, Anda dan ilustrator masing-masing mendapat 5% dari harga jual. Setiap bagian dibulatkan ke atas ke C.Gems utuh.'
+    : soloNote);
   ranges[0].setAttribute('aria-valuetext', `${price} C.Coin`);
   ranges[1].setAttribute('aria-valuetext', `${count} kali`);
 });
 
-setupCalc(document.querySelector('[data-calc="artist-primary"]'), function ({ price, count, collab, ranges }) {
+setupCalc(document.querySelector('[data-calc="artist-primary"]'), function ({ price, count, collab, ranges, soloNote }) {
   const share = primaryShare(price, collab);
   write(this, 'count', `${num(count)} kartu`);
   write(this, 'share', gems(share));
@@ -275,13 +276,13 @@ setupCalc(document.querySelector('[data-calc="artist-primary"]'), function ({ pr
   write(this, 'total-label', `Total untuk ${num(count)} kartu`);
   write(this, 'total', gems(share * count));
   write(this, 'note', collab
-    ? 'Contoh C.Card reguler: 15% untuk Anda dan 15% untuk kreator, masing-masing dibulatkan ke atas per kartu. Sebelum biaya pencairan dan pajak.'
-    : 'Contoh C.Card reguler karya Anda sendiri: 30% dibulatkan ke atas per kartu. Sebelum biaya pencairan dan pajak.');
+    ? 'Dalam contoh C.Card reguler ini, Anda dan kreator masing-masing mendapat 15% dari harga jual. Bagian tiap orang dibulatkan ke atas ke C.Gems utuh per kartu.'
+    : soloNote);
   document.querySelector('[data-artist-primary-rate]').textContent = collab ? '15' : '30';
   ranges[0].setAttribute('aria-valuetext', `${count} kartu`);
 });
 
-setupCalc(document.querySelector('[data-calc="artist-royalty"]'), function ({ price, count, collab, ranges }) {
+setupCalc(document.querySelector('[data-calc="artist-royalty"]'), function ({ price, count, collab, ranges, soloNote }) {
   const share = royalty(price, collab);
   write(this, 'price', coins(price));
   write(this, 'count', `${num(count)} kali`);
@@ -290,8 +291,8 @@ setupCalc(document.querySelector('[data-calc="artist-royalty"]'), function ({ pr
   write(this, 'total-label', `Total dari ${num(count)} penjualan`);
   write(this, 'total', gems(share * count));
   write(this, 'note', collab
-    ? 'Contoh C.Card reguler di C.Verse: 5% untuk Anda dan 5% untuk kreator, masing-masing dibulatkan ke atas. Fee C.Verse 5% terpisah. Jika disepakati ada Seed, fee 7,5% untuk C.Verse dan 7,5% untuk ilustrator masing-masing dibulatkan ke atas; pemilik menerima sisanya. Sebelum biaya pencairan dan pajak.'
-    : 'Contoh C.Card reguler karya Anda sendiri di C.Verse: 7,5% dibulatkan ke atas, sebelum biaya pencairan dan pajak. Seed memakai aturan berbeda.');
+    ? 'Pada penjualan kembali C.Card reguler di C.Verse, Anda, kreator, dan C.Verse masing-masing mendapat 5%. Setiap bagian dibulatkan ke atas per transaksi. Untuk Seed, bagian C.Verse dan ilustrator masing-masing 7,5%, dibulatkan ke atas. Sisanya untuk pemilik.'
+    : soloNote);
   document.querySelector('[data-artist-royalty-rate]').textContent = collab ? '5' : '7,5';
   ranges[0].setAttribute('aria-valuetext', `${price} C.Coin`);
   ranges[1].setAttribute('aria-valuetext', `${count} kali`);
@@ -304,7 +305,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(source.textContent);
-      status.textContent = 'Tersalin. Tempel di balasan Anda.';
+      status.textContent = 'Pesan tersalin. Tempel dan sesuaikan sebelum mengirimnya ke tim C.Verse.';
     } catch {
       getSelection().selectAllChildren(source);
       status.textContent = 'Teks sudah dipilih. Salin dengan Ctrl+C atau tahan lalu salin.';
