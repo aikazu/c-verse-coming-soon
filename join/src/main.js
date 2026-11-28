@@ -17,6 +17,7 @@ const counter = document.querySelector('[data-current]');
 const progress = document.querySelector('.progress');
 const [prevBtn, nextBtn] = document.querySelectorAll('[data-go]');
 const chooser = document.querySelector('#role-choice');
+const deckViewport = document.querySelector('.deck-viewport');
 const deckChrome = [...document.querySelectorAll('.dots, .progress, .chrome, .skip')];
 let current = 0;
 let displayedRole = null;
@@ -64,7 +65,7 @@ const activeObserver = new IntersectionObserver(
       if (entry.isIntersecting) setActive(slides.indexOf(entry.target));
     }
   },
-  { rootMargin: '-50% 0px -50% 0px' },
+  { root: deckViewport, rootMargin: '-49.9% 0px -49.9% 0px' },
 );
 const revealObserver = new IntersectionObserver(
   (entries) => {

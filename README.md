@@ -155,6 +155,10 @@ npm run deploy:join    # build ulang + deploy ke Custom Domain join.c-verse.co
 
 Verifikasi setelah deploy: root `200` dengan `X-Robots-Tag`, aset hash
 `immutable`, favicon, OG image, `robots.txt`, dan path tidak dikenal `404`.
+Pada kedua jalur, buka sampul di 1440 × 720, 320 × 568, dan 844 × 390.
+Pastikan tepi bawah kedua tautan berada di atas navigasi dan keduanya bisa
+diklik tanpa menggulir. Lanjutkan sampai slide 10, gulir kalkulator yang
+lebih tinggi dari layar, lalu buka tautan footer memakai keyboard.
 
 Deploy join dari source `f633c36fbc26a71a4f5a9bb4f0227ca520ae00e1` menghasilkan
 Worker versi `1f742198-f8d3-4672-b31d-798b53f191a5` (100% traffic). Perbaikan
