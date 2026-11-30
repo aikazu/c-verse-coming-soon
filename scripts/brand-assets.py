@@ -1,6 +1,6 @@
 """Generate the Coming Soon brand assets from the CreatorVerse logo masters.
 
-Usage: python -I scripts/brand-assets.py <path to the Dream brand folder>
+Usage: python -I scripts/brand-assets.py <path to the Dream brand folder> [--join-preview]
 
 Writes into public/: trimmed logo PNGs (black shape on alpha) in brand/, the
 favicon set (favicon.ico, favicon-16x16.png, favicon-32x32.png), apple-touch-icon.png,
@@ -8,12 +8,15 @@ android-chrome-192x192.png, android-chrome-512x512.png, and og-image.png.
 Icons and the OG image are the black symbol or lockup on solid lime, the same
 approach as Platform/scripts/brand-assets.py. Masters are read-only; logo
 proportions are kept and nothing is recolored or distorted.
+
+--join-preview rebuilds just the Join invitation using its existing card faces
+and logo mask, plus the Inter fonts from the Dream brand guidelines deck.
 """
 
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 LIME = (204, 255, 102, 255)  # brand lime #CCFF66
 MASTERS = {
@@ -97,11 +100,16 @@ def save(image: Image.Image, path: Path, written: list[Path], **kwargs) -> None:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
+    preview_only = sys.argv[2:] == ["--join-preview"]
+    if len(sys.argv) != 2 and not preview_only:
         sys.exit(__doc__)
-    source = Path(sys.argv[1])
+    source = Path(sys.argv[1]).resolve()
     public = Path(__file__).resolve().parent.parent / "public"
     written: list[Path] = []
+    if preview_only:
+        save_join_preview(source, public.parent / "join", written)
+        print(written[0])
+        return
 
     logos = {}
     for name, (relative, width, height) in MASTERS.items():
@@ -125,11 +133,52 @@ def main() -> None:
             print(f"{path.relative_to(root)}  {image.width}x{image.height}  {path.stat().st_size} bytes")
 
 
+def save_join_preview(source: Path, join: Path, written: list[Path]) -> None:
+    assets = join / "src/assets"
+    fonts = source.parent / "decks/brand-guideline-20261026/assets/fonts"
+    ink, silver = (23, 23, 23), (204, 204, 204)
+    preview = Image.new("RGB", OG_SIZE, ink)
+    drawing = ImageDraw.Draw(preview)
+    drawing.polygon([(704, 0), (1200, 0), (1200, 630), (591, 630)], fill=LIME[:3])
+
+    for name, width, angle, center in (
+        ("clarissa-front.webp", 305, 11, (762, 276)),
+        ("nekonoi-front.webp", 329, -8, (964, 335)),
+    ):
+        with Image.open(assets / "cards" / name) as original:
+            face = original.convert("RGBA")
+        corners = Image.new("L", face.size)
+        ImageDraw.Draw(corners).rounded_rectangle(
+            (0, 0, face.width - 1, face.height - 1), radius=round(face.width * 3 / 63), fill=255
+        )
+        face.putalpha(corners)
+        card = resize(face, width, None).rotate(angle, Image.Resampling.BICUBIC, expand=True)
+        x, y = center[0] - card.width // 2, center[1] - card.height // 2
+        alpha = card.getchannel("A")
+        shadow = Image.new("L", OG_SIZE)
+        shadow.paste(alpha.point(lambda value: value // 3), (x + 3, y + 12))
+        preview.paste(ink, (0, 0), shadow.filter(ImageFilter.GaussianBlur(12)))
+        preview.paste(card, (x, y), alpha)
+
+    with Image.open(assets / "brand/creatorverse-horizontal.png") as master:
+        mark = resize(master, 195, None)
+    preview.paste(silver, (58, 54), mark.getchannel("A"))
+    label = ImageFont.truetype(fonts / "Inter-SemiBold.ttf", 29)
+    headline = ImageFont.truetype(fonts / "Inter-Bold.ttf", 73)
+    credit = ImageFont.truetype(fonts / "Inter-Regular.ttf", 19)
+    drawing.text((58, 189), "Undangan kolaborasi", font=label, fill=LIME[:3], anchor="lt")
+    drawing.text((55, 248), "Rilis C.Card", font=headline, fill=silver, anchor="lt")
+    drawing.text((55, 327), "bersama kami", font=headline, fill=silver, anchor="lt")
+    drawing.text((58, 523), "Contoh desain Clarissa Punipun dan Nekonoi Katsu", font=credit, fill=silver, anchor="lt")
+    drawing.text((58, 552), "Ilustrasi Riryeee", font=credit, fill=silver, anchor="lt")
+    save(preview, join / "public/c-card-collaboration.jpg", written, quality=89, subsampling=0)
+
+
 def join_assets(source: Path, public: Path) -> list[Path]:
     """Assets for the creator deck at join.c-verse.co (join/).
 
     Logo masks and card faces go to join/src/assets/ so Vite fingerprints them;
-    the icon set and OG image are copied from the Coming Soon output above.
+    only the icon set is copied from the Coming Soon output above.
     Card artwork is only resized to WebP, never recolored; the 3 mm corners and
     shadow are drawn in CSS.
     """
@@ -142,11 +191,12 @@ def join_assets(source: Path, public: Path) -> list[Path]:
         card = Image.open(drops / relative).convert("RGB")
         card = card.resize((CARD_WIDTH, round(CARD_WIDTH * 88 / 63)), Image.Resampling.LANCZOS)
         save(card, root / "src/assets/cards" / name, written, quality=86, method=6)
-    for name in [*ICONS, "favicon.ico", "og-image.png"]:
+    for name in [*ICONS, "favicon.ico"]:
         target = root / "public" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((public / name).read_bytes())
         written.append(target)
+    save_join_preview(source, root, written)
     return written
 
 

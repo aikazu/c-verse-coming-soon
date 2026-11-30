@@ -168,6 +168,16 @@ kbd { font: 600 12px/1 'Inter', sans-serif; }
 .invitation-about dl { max-width: 64ch; }
 .invitation-about dl > div { padding-block: 16px; border-top: 1px solid currentColor; }
 .invitation-about dt { margin-bottom: 6px; font-weight: 700; }
+.draft-feature { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr); align-items: center; gap: clamp(28px, 5vw, 72px); max-width: 1440px; margin-inline: auto; padding: clamp(36px, 6vw, 80px) var(--gutter); }
+.draft-feature h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.05; letter-spacing: -.035em; }
+.draft-feature p { max-width: 40ch; margin-block: 18px; }
+.draft-feature small, .draft-detail figcaption { font-size: 13px; line-height: 1.5; }
+.draft-visual { position: relative; }
+.draft-visual img { display: block; width: 100%; height: auto; }
+.draft-status { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: var(--lime); color: var(--black); font-size: 13px; font-weight: 700; }
+.draft-detail { margin-top: 16px; }
+.draft-detail summary { min-height: 44px; padding-block: 10px; color: var(--lime); font-weight: 600; cursor: pointer; }
+.draft-detail figcaption { margin-top: 8px; }
 .role-choice__art {
   position: relative; min-width: 0; height: 100%; max-height: 680px; min-height: 380px;
   align-self: center; perspective: 1400px; --rx: 0deg; --ry: 0deg; padding-right: 24px;
@@ -459,6 +469,7 @@ body[data-theme="silver"] .dots, body[data-theme="orange"] .dots, body[data-them
   .role-choice h1 { font-size: clamp(44px, 12.5vw, 64px); }
   .role-choice__copy > p { font-size: 15px; margin-top: 18px; max-width: 34ch; }
   .invitation-about { grid-template-columns: 1fr; gap: 28px; }
+  .draft-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .role-choice__art { width: min(100%, 420px); height: clamp(272px, 74vw, 360px); min-height: 0; justify-self: center; padding-right: 0; }
   .role-choice__art::before { content: ""; position: absolute; inset: -12px -50vw -24px; background: var(--lime); clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
   .role-choice__fan { bottom: 66px; }

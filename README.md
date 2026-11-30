@@ -145,9 +145,10 @@ npm run deploy:join    # build ulang + deploy ke Custom Domain join.c-verse.co
   tautan lama, serta penutupan indeks tetap dipertahankan. Sistem visualnya
   didokumentasikan di `DESIGN.md`; `PRODUCT.md` mencatat konteks produk.
   Riwayat deploy di bawah tetap menjadi bukti versi sebelum rework ini.
-- **Aset**: `scripts/brand-assets.py` juga menulis `join/src/assets/` (logo dan
-  kartu contoh dari Dream `20_product/assets/drops/`) dan menyalin ikon serta
-  OG image ke `join/public/`.
+- **Aset**: `scripts/brand-assets.py` menyiapkan logo, ikon, dan muka C.Card
+  contoh. Gambar pratinjau khusus Join, `join/public/c-card-collaboration.jpg`
+  (1200 × 630), menampilkan undangan dengan contoh C.Card. Mockup Relic Book
+  di halaman masuk dan slide kedua tiap jalur diberi label **Belum final**.
 - **Indeks mesin pencari**: ditutup (`noindex` di HTML, `X-Robots-Tag` di
   `join/public/_headers`, dan `robots.txt` disallow) karena ketentuan kreator
   masih menunggu review legal dan kartu contoh memerlukan izin pemiliknya.
