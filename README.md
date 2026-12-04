@@ -103,8 +103,8 @@ klien meminta byte range; kontrol play/pause sudah diverifikasi di browser.
 ## Deck kreator: join.c-verse.co
 
 Versi web interaktif dari deck kolaborasi kreator (Dream
-`40_operations/decks/creator-20261031/`). Contoh angka mengikuti
-`build_deck.py` deck tersebut. Naskah web ditujukan kepada siapa pun yang menerima tautan.
+`40_operations/decks/creator-20261031/`). Penawaran untuk rilis pertama
+ditambahkan khusus ke Join pada 2026-12-05. PDF dan PPTX masih memuat skema standar.
 Kode ada di `join/` dan dibangun terpisah dari halaman Coming Soon; Worker
 `join/worker.js` hanya mengalihkan HTTP ke HTTPS lalu melayani aset.
 
@@ -125,14 +125,19 @@ npm run deploy:join    # build ulang + deploy ke Custom Domain join.c-verse.co
   harga atau format produk C.Verse Art yang terpisah. Kedua jalur menampilkan contoh
   Nekonoi Katsu dan Clarissa Punipun (ilustrasi Riryeee) serta Hezky Joe
   (ilustrasi Kang Cilok’s); contoh tidak menyatakan izin publikasi atau rilis.
-- **Interaksi**: kartu pilihan peran dan sampul miring mengikuti pointer, kartu slide 2 pada kedua jalur dapat
-  dibalik, kalkulator contoh Seed (fee 15%), rilis perdana (30%, atau 15% + 15%
-  bersama ilustrator; masing-masing dibulatkan ke atas per transaksi), dan
-  royalti (7,5%, atau 5% + 5%), serta tombol salin
-  contoh pesan. Kedua jalur menjelaskan promosi dan data penjualan rilisan.
-  Rumus ada di `join/src/economy.js`, sama dengan
-  `Platform/packages/shared/src/economy.ts`. Harga rilis perdana tetap 30 C.Coin per kartu. Jumlah kartu, harga jual
-  kembali, dan jumlah penjualan pada kalkulator diberi label contoh.
+- **Penawaran rilis pertama.** Untuk setiap kartu yang terjual langsung pada rilis
+  reguler pertama seorang kreator, seluruh harga jual menjadi bagian kreator.
+  Jika ada ilustrator, keduanya berbagi sama rata. Pada harga 30 C.Coin per kartu,
+  hasilnya 30 C.Gems untuk kreator solo atau 15 C.Gems per orang untuk kolaborasi.
+  Bagian tiap pihak disepakati tertulis sebelum rilis. Kalkulator Join menampilkan
+  penawaran ini. Sistem pembayaran Platform masih memakai skema standar.
+- **Rilis berikutnya.** Skema nominalnya 70% untuk C.Verse dan 30% untuk kreator.
+  Pada kolaborasi, kreator dan ilustrator masing-masing mendapat 15%. Pembulatan
+  ke atas per penerima menghasilkan 9 C.Gems untuk kreator solo atau 5 C.Gems
+  per orang pada harga yang sama. Rumus contoh ada di `join/src/economy.js`.
+- **Interaksi.** Kedua jalur memiliki kartu yang bisa dibalik, kalkulator penjualan
+  dan royalti, serta tombol salin contoh pesan. Kalkulator Seed dan royalti jual
+  kembali mengikuti `Platform/packages/shared/src/economy.ts`.
 - **Brand**: empat warna guideline saja, satu aksen per slide (lime dan oranye
   tidak bersama), teks pada hitam memakai abu-abu `#CCCCCC` seperti deck PDF,
   logo dari master alpha lewat CSS mask. Muka kartu hanya diperkecil ke WebP;

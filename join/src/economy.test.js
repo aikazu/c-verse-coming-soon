@@ -2,11 +2,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { primaryShare, royalty, rp, seedFee } from './economy.js';
+import { primaryExample, primaryShare, royalty, rp, seedFee } from './economy.js';
 
-test('first-sale share ceils to whole C.Gems for solo and each collaborator', () => {
+test('later-release primary shares ceil to whole C.Gems for solo and each collaborator', () => {
   assert.deepEqual([30, 31, 50].map((p) => primaryShare(p)), [9, 10, 15]);
   assert.deepEqual([30, 40, 41].map((p) => primaryShare(p, true)), [5, 6, 7]);
+});
+
+test('each primary sale pays out the full 30 C.Coin for both stages and both lineups', () => {
+  assert.deepEqual(primaryExample({ initial: true, collab: false }), { rate: 100, share: 30, platform: 0 });
+  assert.deepEqual(primaryExample({ initial: true, collab: true }), { rate: 50, share: 15, platform: 0 });
+  assert.deepEqual(primaryExample({ initial: false, collab: false }), { rate: 30, share: 9, platform: 21 });
+  assert.deepEqual(primaryExample({ initial: false, collab: true }), { rate: 15, share: 5, platform: 20 });
 });
 
 test('resale royalty ceils to whole C.Gems', () => {

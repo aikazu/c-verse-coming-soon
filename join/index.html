@@ -52,7 +52,7 @@
       <li><a href="#s2"><span class="sr-only">Seperti apa C.Card itu?</span></a></li>
       <li><a href="#s3"><span class="sr-only">Seed C.Card</span></a></li>
       <li><a href="#s4"><span class="sr-only">Promosi dan data penjualan</span></a></li>
-      <li><a href="#s5"><span class="sr-only">Penghasilan rilis perdana</span></a></li>
+      <li><a href="#s5"><span class="sr-only">Penghasilan dari penjualan kartu</span></a></li>
       <li><a href="#s6"><span class="sr-only">Royalti penjualan kembali</span></a></li>
       <li><a href="#s7"><span class="sr-only">Siapa yang mengerjakan apa?</span></a></li>
       <li><a href="#s8"><span class="sr-only">Jadwal rilis</span></a></li>
@@ -232,11 +232,16 @@
       <div class="slide__inner split split--calc">
         <div>
           <h2 id="t5" class="title" data-reveal>Bagianmu dari penjualan kartu</h2>
-          <p class="mega" data-reveal><span data-creator-primary-rate>30</span>%</p>
-          <p class="lead" data-reveal>dari harga jual tiap kartu sebelum dipotong biaya. Ini contoh pembagiannya. Kita tulis pembagian untuk edisimu sebelum kartu dijual.</p>
+          <p class="mega" data-reveal><span data-primary-rate>100</span>%</p>
+          <p class="lead" data-reveal>Bagianmu dari harga jual tiap kartu. Pada rilisan pertamamu, C.Verse mengambil 0%. Mulai rilisan kedua, 70% untuk C.Verse dan 30% untuk kreator. Kalau ada ilustrator, kalian berbagi bagian kreator sama rata.</p>
         </div>
         <div class="calc" data-calc="primary" data-reveal>
           <p class="calc__head">Coba hitung bagianmu</p>
+          <fieldset class="release-choice">
+            <legend>Rilisan kreator</legend>
+            <label><input type="radio" name="creator-release" value="initial" checked /> Pertama</label>
+            <label><input type="radio" name="creator-release" value="later" /> Kedua dan seterusnya</label>
+          </fieldset>
           <div class="field">
             <span>Harga kartu dalam contoh ini</span>
             <output>30 C.Coin · Rp300.000</output>
@@ -248,11 +253,11 @@
           </div>
           <label class="switch"><input type="checkbox" role="switch" data-collab /><span class="switch__ui" aria-hidden="true"></span>Rilis bersama ilustrator</label>
           <dl class="readout" aria-live="polite">
-            <div><dt>Bagianmu per kartu</dt><dd data-out="share">9 C.Gems · Rp90.000</dd></div>
-            <div data-collab-only hidden><dt>Bagian ilustrator per kartu</dt><dd data-out="partner">5 C.Gems · Rp50.000</dd></div>
-            <div class="readout__total"><dt data-out="total-label">Bagianmu dari 1 kartu</dt><dd data-out="total">9 C.Gems · Rp90.000</dd></div>
+            <div><dt>Bagianmu per kartu</dt><dd data-out="share">30 C.Gems · Rp300.000</dd></div>
+            <div data-collab-only hidden><dt>Bagian ilustrator per kartu</dt><dd data-out="partner">15 C.Gems · Rp150.000</dd></div>
+            <div class="readout__total"><dt data-out="total-label">Bagianmu dari 1 kartu</dt><dd data-out="total">30 C.Gems · Rp300.000</dd></div>
           </dl>
-          <p class="note" data-out="note">Kami mencatat bagianmu dalam C.Gems dan membulatkannya ke atas untuk tiap kartu. Geser jumlah kartu untuk melihat hasilnya.</p>
+          <p class="note" data-out="note">C.Verse mendapat 0 C.Coin per kartu. Kita tulis pembagiannya di perjanjian sebelum kartu dijual.</p>
         </div>
       </div>
     </section>
@@ -313,7 +318,7 @@
               <li>Kami bantu menyiapkan karyamu untuk dicetak. Kalau kamu ingin melibatkan ilustrator, kita bisa mengerjakannya bersama.</li>
               <li>Kami menata desain, mencetak kartu, memasang chip NFC, dan memeriksa hasilnya.</li>
               <li>Kami mengurus penjualan, penyimpanan kartu di Vault, dan pengiriman ke kolektor.</li>
-              <li>Di dasbor, kamu bisa melihat jumlah kartu yang laku, jumlah pembeli, dan bagianmu.</li>
+              <li>Di dasbor, kamu bisa melihat jumlah kartu yang laku dan jumlah pembelinya.</li>
             </ul>
           </div>
         </div>
@@ -427,12 +432,18 @@
       </ol><p class="note" data-reveal>Kalau kamu mengerjakan ilustrasi untuk edisi kreator lain, kita sepakati dari awal data penjualan apa yang akan kamu terima.</p>
     </div></section>
     <section class="slide" id="i5" data-theme="black" aria-labelledby="it5"><div class="slide__inner split split--calc">
-      <div><h2 id="it5" class="title" data-reveal>Bagian dari rilis perdana</h2><p class="mega" data-reveal><span data-artist-primary-rate>30</span>%</p><p class="lead" data-reveal>dari harga jual tiap kartu dalam contoh ini. Kita sepakati bagian untuk rilisanmu dan menuliskannya sebelum kartu dijual.</p></div>
-      <div class="calc" data-calc="artist-primary" data-reveal><p class="calc__head">Coba hitung bagianmu</p><div class="field"><span>Harga kartu bertanda tangan</span><output>30 C.Coin · Rp300.000</output></div>
+      <div><h2 id="it5" class="title" data-reveal>Bagianmu dari penjualan kartu</h2><p class="mega" data-reveal><span data-primary-rate>100</span>%</p><p class="lead" data-reveal>Bagianmu dari harga jual tiap kartu. Urutan rilisan mengikuti kreator yang menerbitkan edisi. Pada rilisan pertamanya, C.Verse mengambil 0%. Mulai rilisan kedua, 70% untuk C.Verse dan 30% untuk kreator. Kalau kamu menjadi ilustratornya, kalian berbagi bagian kreator sama rata.</p></div>
+      <div class="calc" data-calc="artist-primary" data-reveal><p class="calc__head">Coba hitung bagianmu</p>
+        <fieldset class="release-choice">
+          <legend>Rilisan kreator</legend>
+          <label><input type="radio" name="artist-release" value="initial" checked /> Pertama</label>
+          <label><input type="radio" name="artist-release" value="later" /> Kedua dan seterusnya</label>
+        </fieldset>
+        <div class="field"><span>Harga kartu bertanda tangan</span><output>30 C.Coin · Rp300.000</output></div>
         <div class="field"><label for="ap-count">Kartu terjual</label><output for="ap-count" data-out="count">1 kartu</output><input id="ap-count" type="range" min="1" max="100" step="1" value="1" /></div>
         <label class="switch"><input type="checkbox" role="switch" data-collab /><span class="switch__ui" aria-hidden="true"></span>Rilis bersama kreator</label>
-        <dl class="readout" aria-live="polite"><div><dt>Bagianmu per kartu</dt><dd data-out="share">9 C.Gems · Rp90.000</dd></div><div data-collab-only hidden><dt>Bagian kreator per kartu</dt><dd data-out="partner">5 C.Gems · Rp50.000</dd></div><div class="readout__total"><dt data-out="total-label">Bagianmu dari 1 kartu</dt><dd data-out="total">9 C.Gems · Rp90.000</dd></div></dl>
-        <p class="note" data-out="note">Kami mencatat bagianmu dalam C.Gems dan membulatkannya ke atas untuk tiap kartu. Jumlah kartu terjual di sini hanya contoh.</p>
+        <dl class="readout" aria-live="polite"><div><dt>Bagianmu per kartu</dt><dd data-out="share">30 C.Gems · Rp300.000</dd></div><div data-collab-only hidden><dt>Bagian kreator per kartu</dt><dd data-out="partner">15 C.Gems · Rp150.000</dd></div><div class="readout__total"><dt data-out="total-label">Bagianmu dari 1 kartu</dt><dd data-out="total">30 C.Gems · Rp300.000</dd></div></dl>
+        <p class="note" data-out="note">C.Verse mendapat 0 C.Coin per kartu. Kita tulis pembagiannya di perjanjian sebelum kartu dijual.</p>
       </div>
     </div></section>
     <section class="slide" id="i6" data-theme="orange" aria-labelledby="it6"><div class="slide__inner split split--calc">

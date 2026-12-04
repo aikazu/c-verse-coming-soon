@@ -1,5 +1,5 @@
 import './style.css';
-import { num, primaryShare, royalty, rp, seedFee } from './economy.js';
+import { PRIMARY_PRICE, num, primaryExample, royalty, rp, seedFee } from './economy.js';
 import { roleFromLocation, slideIndexForRole } from './role.js';
 
 document.documentElement.classList.add('js');
@@ -205,7 +205,7 @@ function setupCalc(root, render) {
   const update = () => {
     ranges.forEach(syncRange);
     const fixedPrice = root.dataset.calc === 'primary' || root.dataset.calc === 'artist-primary';
-    const price = fixedPrice ? 30 : Number(ranges[0].value);
+    const price = fixedPrice ? PRIMARY_PRICE : Number(ranges[0].value);
     presets.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.price) === price)));
     const isCollab = Boolean(collab?.checked);
     root.querySelectorAll('[data-collab-only]').forEach((el) => {
@@ -215,6 +215,7 @@ function setupCalc(root, render) {
   };
   ranges.forEach((r) => r.addEventListener('input', update));
   collab?.addEventListener('change', update);
+  root.querySelectorAll('.release-choice input').forEach((radio) => radio.addEventListener('change', update));
   presets.forEach((b) =>
     b.addEventListener('click', () => {
       ranges[0].value = b.dataset.price;
@@ -239,19 +240,22 @@ setupCalc(document.querySelector('[data-calc="seed"]'), function ({ price, colla
   ranges[0].setAttribute('aria-valuetext', `${price} C.Coin`);
 });
 
-setupCalc(document.querySelector('[data-calc="primary"]'), function ({ price, count, collab, ranges, soloNote }) {
-  const share = primaryShare(price, collab);
-  document.querySelector('[data-creator-primary-rate]').textContent = collab ? '15' : '30';
+function renderPrimary({ count, collab, ranges }) {
+  const initial = this.querySelector('input[value="initial"]').checked;
+  const { rate, share, platform } = primaryExample({ initial, collab });
+  this.closest('.slide').querySelector('[data-primary-rate]').textContent = String(rate);
   write(this, 'count', `${num(count)} kartu`);
   write(this, 'share', gems(share));
-  write(this, 'partner', gems(primaryShare(price, true)));
+  write(this, 'partner', gems(share));
   write(this, 'total-label', `Bagianmu dari ${num(count)} kartu`);
   write(this, 'total', gems(share * count));
-  write(this, 'note', collab
-    ? 'Dari setiap kartu yang terjual, kamu dan ilustrator masing-masing mendapat 15% dari harga jualnya. Kalau hasilnya pecahan C.Gems, kami bulatkan bagian tiap orang ke atas.'
-    : soloNote);
+  const rounding = !initial && collab ? 'Kami bulatkan bagian tiap orang ke atas per kartu. ' : '';
+  write(this, 'note', `${rounding}C.Verse mendapat ${platform} C.Coin per kartu. Kita tulis pembagiannya di perjanjian sebelum kartu dijual.`);
   ranges[0].setAttribute('aria-valuetext', `${count} kartu`);
-});
+}
+
+setupCalc(document.querySelector('[data-calc="primary"]'), renderPrimary);
+setupCalc(document.querySelector('[data-calc="artist-primary"]'), renderPrimary);
 
 setupCalc(document.querySelector('[data-calc="royalty"]'), function ({ price, count, collab, ranges, soloNote }) {
   const share = royalty(price, collab);
@@ -267,20 +271,6 @@ setupCalc(document.querySelector('[data-calc="royalty"]'), function ({ price, co
     : soloNote);
   ranges[0].setAttribute('aria-valuetext', `${price} C.Coin`);
   ranges[1].setAttribute('aria-valuetext', `${count} kali`);
-});
-
-setupCalc(document.querySelector('[data-calc="artist-primary"]'), function ({ price, count, collab, ranges, soloNote }) {
-  const share = primaryShare(price, collab);
-  write(this, 'count', `${num(count)} kartu`);
-  write(this, 'share', gems(share));
-  write(this, 'partner', gems(primaryShare(price, true)));
-  write(this, 'total-label', `Bagianmu dari ${num(count)} kartu`);
-  write(this, 'total', gems(share * count));
-  write(this, 'note', collab
-    ? 'Untuk contoh C.Card reguler ini, kamu dan kreator masing-masing mendapat 15% dari harga jual tiap kartu. Kalau hasilnya pecahan C.Gems, kami bulatkan bagian tiap orang ke atas.'
-    : soloNote);
-  document.querySelector('[data-artist-primary-rate]').textContent = collab ? '15' : '30';
-  ranges[0].setAttribute('aria-valuetext', `${count} kartu`);
 });
 
 setupCalc(document.querySelector('[data-calc="artist-royalty"]'), function ({ price, count, collab, ranges, soloNote }) {
