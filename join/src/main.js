@@ -344,10 +344,11 @@ function showRole(role, focus = false) {
       }
     }
   } else {
-    window.scrollTo({ top: 0, behavior: 'instant' });
     if (focus) {
       const target = document.querySelector(`[data-role-choice="${previousRole ?? 'creator'}"]`);
-      target?.focus({ preventScroll: true });
+      target?.focus();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }
 }

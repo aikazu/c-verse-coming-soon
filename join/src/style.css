@@ -392,7 +392,7 @@ input[type="range"]::-moz-range-thumb { width: var(--thumb); height: var(--thumb
 .chrome__btn .icon { width: 20px; height: 20px; }
 .chrome__btn:disabled { opacity: .35; cursor: default; }
 @media (hover: hover) { .chrome__btn:not(:disabled):hover { background: var(--silver); color: var(--black); } }
-.dots { position: fixed; right: 16px; top: 50%; translate: 0 -50%; z-index: 20; color: var(--silver); }
+.dots { position: fixed; right: min(16px, calc((var(--gutter) - 28px) / 2)); top: 50%; translate: 0 -50%; z-index: 20; color: var(--silver); }
 body[data-theme="silver"] .dots, body[data-theme="orange"] .dots, body[data-theme="lime"] .dots { color: var(--black); }
 .dots ol { list-style: none; display: grid; gap: 5px; }
 .dots a { display: grid; place-items: center; width: 28px; height: 24px; color: inherit; }
