@@ -27,7 +27,7 @@ The site is an interactive companion to the creator deck in `00_Dream_Project/40
 - Separate creator and illustrator paths, ten sections each, with deep links and browser history.
 - Card examples, front/back inspection, calculators for Seed, primary sales and resale royalties, and a copyable reply template.
 - Join shows a first-release offer for every primary sale in a creator’s first regular drop. At 30 C.Coin per card, a solo creator receives 30 C.Gems. A creator and illustrator receive 15 C.Gems each. The parties confirm the split in their drop agreement.
-- The print deck and Platform payouts still use standard terms. Join uses those terms for later releases, Seed and resale examples. On later primary sales, the nominal split is 70% C.Verse and 30% creator, or 15% each for a creator and illustrator. Each contributor’s share rounds up per card.
+- The print deck and Join’s later-release examples use standard terms. The operator saves each drop’s agreed primary split in Platform before its first order or raffle entry. The standard split is 70% C.Verse and 30% creator, or 15% each for a creator and illustrator. Each contributor’s share rounds up per card.
 - Keep join out of search through HTML noindex, X-Robots-Tag, and robots disallow.
 - Indonesian UI; responsive and keyboard accessible; reduced-motion preferences preserved.
 - Existing static Vite site, separate `join/` build and Cloudflare Worker. No new framework or backend is required.

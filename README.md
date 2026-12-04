@@ -130,7 +130,8 @@ npm run deploy:join    # build ulang + deploy ke Custom Domain join.c-verse.co
   Jika ada ilustrator, keduanya berbagi sama rata. Pada harga 30 C.Coin per kartu,
   hasilnya 30 C.Gems untuk kreator solo atau 15 C.Gems per orang untuk kolaborasi.
   Bagian tiap pihak disepakati tertulis sebelum rilis. Kalkulator Join menampilkan
-  penawaran ini. Sistem pembayaran Platform masih memakai skema standar.
+  penawaran ini. Untuk menerapkannya pada pembayaran, operator menyimpan
+  persentase di menu **Drops → Pembagian hasil** sebelum pesanan atau entri undian pertama.
 - **Rilis berikutnya.** Skema nominalnya 70% untuk C.Verse dan 30% untuk kreator.
   Pada kolaborasi, kreator dan ilustrator masing-masing mendapat 15%. Pembulatan
   ke atas per penerima menghasilkan 9 C.Gems untuk kreator solo atau 5 C.Gems
