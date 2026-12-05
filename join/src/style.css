@@ -467,7 +467,7 @@ body[data-theme="silver"] .dots, body[data-theme="orange"] .dots, body[data-them
   .role-choice__inner { padding-top: 26px; }
   .role-choice__header .brand-logo { --logo-h: 30px; }
   .role-choice__edition { display: none; }
-  .role-choice__body { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 24px; padding-top: 36px; }
+  .role-choice__body { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 24px; padding-top: 36px; overflow-wrap: anywhere; }
   .role-choice__copy { padding-bottom: 0; }
   .role-choice h1 { font-size: clamp(44px, 12.5vw, 64px); }
   .role-choice__copy > p { font-size: 15px; margin-top: 18px; max-width: 34ch; }
@@ -551,7 +551,7 @@ body[data-theme="silver"] .dots, body[data-theme="orange"] .dots, body[data-them
   :root { --gutter: 20px; }
   .role-choice__body { padding-top: 28px; gap: 20px; }
   .role-choice h1 { font-size: 43px; }
-  .role-choice__art { height: 235px; }
+  .role-choice__art { min-height: 235px; }
   .role-choice__actions button { padding-inline: 16px; }
   .role-choice__label strong { font-size: 17px; }
   .role-choice__label small { font-size: 11px; }
