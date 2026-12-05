@@ -125,6 +125,10 @@ npm run deploy:join    # build ulang + deploy ke Custom Domain join.c-verse.co
   harga atau format produk C.Verse Art yang terpisah. Kedua jalur menampilkan contoh
   Nekonoi Katsu dan Clarissa Punipun (ilustrasi Riryeee) serta Hezky Joe
   (ilustrasi Kang Cilok’s); contoh tidak menyatakan izin publikasi atau rilis.
+- **Ukuran artikel reguler.** Setiap artikel berisi 10 kartu. Di halaman 5 kedua
+  jalur, simulasi menghitung 0–10 penjualan ke kolektor untuk satu artikel.
+  Artikel berikutnya dihitung terpisah. Hadiah Seed 1-of-1 berada di luar
+  jumlah ini. Halaman 6 menghitung transaksi jual kembali pada kartu yang sudah beredar.
 - **Penawaran rilis pertama.** Untuk setiap kartu yang terjual langsung pada rilis
   reguler pertama seorang kreator, seluruh harga jual menjadi bagian kreator.
   Jika ada ilustrator, keduanya berbagi sama rata. Pada harga 30 C.Coin per kartu,
@@ -132,10 +136,11 @@ npm run deploy:join    # build ulang + deploy ke Custom Domain join.c-verse.co
   Bagian tiap pihak disepakati tertulis sebelum rilis. Kalkulator Join menampilkan
   penawaran ini. Untuk menerapkannya pada pembayaran, operator menyimpan
   persentase di menu **Drops → Pembagian hasil** sebelum pesanan atau entri undian pertama.
-- **Rilis berikutnya.** Skema nominalnya 70% untuk C.Verse dan 30% untuk kreator.
+- **Rilis berikutnya.** Skema standar sebelum pembulatan adalah 70% untuk C.Verse dan 30% untuk kreator.
   Pada kolaborasi, kreator dan ilustrator masing-masing mendapat 15%. Pembulatan
   ke atas per penerima menghasilkan 9 C.Gems untuk kreator solo atau 5 C.Gems
-  per orang pada harga yang sama. Rumus contoh ada di `join/src/economy.js`.
+  per orang pada harga yang sama. Nilai rupiah di samping C.Gems adalah nilai bruto.
+  Biaya transfer Rp2.000 berlaku per penarikan ke rekening. Rumus contoh ada di `join/src/economy.js`.
 - **Interaksi.** Kedua jalur memiliki kartu yang bisa dibalik, kalkulator penjualan
   dan royalti, serta tombol salin contoh pesan. Kalkulator Seed dan royalti jual
   kembali mengikuti `Platform/packages/shared/src/economy.ts`.

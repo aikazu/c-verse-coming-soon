@@ -177,7 +177,7 @@ for (const el of document.querySelectorAll('[data-count]')) {
 }
 
 // ---------------------------------------------------------------- calculators
-const gems = (n) => `${num(n)} C.Gems · ${rp(n)}`;
+const gems = (n) => `${num(n)} C.Gems · ${rp(n)} bruto`;
 const coins = (n) => `${num(n)} C.Coin · ${rp(n)}`;
 
 function syncRange(input) {
@@ -235,7 +235,7 @@ setupCalc(document.querySelector('[data-calc="seed"]'), function ({ price, colla
     : 'Kalau kartu ini terjual, biayanya 15% dari harga jual, dibulatkan ke atas. Sisanya untukmu.');
   write(this, 'net', gems(price - fee));
   write(this, 'note', collab
-    ? 'Harga ini hanya contoh. Kami hitung kedua bagian itu secara terpisah. Kalau ada pecahan C.Coin, kami bulatkan ke atas. Kartunya dikirim dulu ke Vault C.Verse. Di sana kami cek chip dan kondisi fisiknya sebelum menyerahkannya ke pembeli.'
+    ? 'Harga ini hanya contoh. Kami hitung kedua bagian itu secara terpisah. Kalau ada pecahan C.Coin, kami bulatkan ke atas. Kartunya dikirim dulu ke Vault C.Verse. Di sana kami cek chip dan kondisi fisiknya sebelum mencatat pembeli sebagai pemilik baru.'
     : soloNote);
   ranges[0].setAttribute('aria-valuetext', `${price} C.Coin`);
 });
@@ -250,7 +250,7 @@ function renderPrimary({ count, collab, ranges }) {
   write(this, 'total-label', `Bagianmu dari ${num(count)} kartu`);
   write(this, 'total', gems(share * count));
   const rounding = !initial && collab ? 'Kami bulatkan bagian tiap orang ke atas per kartu. ' : '';
-  write(this, 'note', `${rounding}C.Verse mendapat ${platform} C.Coin per kartu. Kita tulis pembagiannya di perjanjian sebelum kartu dijual.`);
+  write(this, 'note', `${rounding}Dalam contoh ini, C.Verse mendapat ${platform} C.Coin per kartu. Pembayaran mengikuti kesepakatan yang disimpan untuk artikel ini. Biaya penarikan ke rekening Rp2.000 per transfer.`);
   ranges[0].setAttribute('aria-valuetext', `${count} kartu`);
 }
 

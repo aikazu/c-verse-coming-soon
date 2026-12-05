@@ -1,8 +1,20 @@
 // Run: npm run test:join.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { primaryExample, primaryShare, royalty, rp, seedFee } from './economy.js';
+
+test('both primary calculators allow zero sales and at most ten cards per article', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const id of ['p-count', 'ap-count']) {
+    const input = html.match(new RegExp(`<input\\b[^>]*\\bid="${id}"[^>]*>`))?.[0];
+    assert.ok(input, `Missing quantity control ${id}`);
+    assert.match(input, /\bmin="0"/);
+    assert.match(input, /\bmax="10"/);
+    assert.match(input, /\bstep="1"/);
+  }
+});
 
 test('later-release primary shares ceil to whole C.Gems for solo and each collaborator', () => {
   assert.deepEqual([30, 31, 50].map((p) => primaryShare(p)), [9, 10, 15]);
