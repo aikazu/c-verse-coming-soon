@@ -9,4 +9,6 @@ Read the [repository README](../../../README.md) and [package scripts](../../../
 
 For join content, consult the Dream creator deck's `build_deck.py` identified in the README and keep corresponding content aligned across both. Compare `join/src/economy.js` with sibling `Platform/packages/shared/src/economy.ts` for economic rules and run the join economy tests when relevant. Coordinate changes to other repositories within the user's requested scope; surface a mismatch when a needed cross-repository change is outside it. Treat calculator inputs as examples, not product promises.
 
+For changes to the role chooser, inspect all three artwork credits and the card specifications at 320 CSS pixels and with text enlarged to 200%. Scroll the actual page and check that every name and the full specification remain readable. Select each role by keyboard, adjust its calculator and return focus to the chosen role.
+
 Preserve the owner decision to keep join out of search: HTML `noindex`, the `X-Robots-Tag` header, and robots disallow. The README records an edge-managed robots override, so do not assume robots.txt alone prevents indexing. Only change this decision on owner instruction. For authorized releases, follow the README's target-specific post-deploy checks and report deployment separately from local checks.
